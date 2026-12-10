@@ -12,14 +12,14 @@
  *
  * Exception: GridlineFrame is allowed border-neutral-800/10 and
  * border-neutral-200/50 — the one documented break from the palette.
- * MeshGlow reads --color-sc-gold directly with a parameterised intensity.
+ * MeshGlow reads --color-sc-copper directly with a parameterised intensity.
  * ==========================================================================*/
 
 @theme {
   --color-sc-navy: #050C16;
-  --color-sc-gold: #CBA66C;
-  --color-sc-gold-hi: #E6C882;
-  --color-sc-gold-deep: #A0783C;
+  --color-sc-copper: #BD835D;
+  --color-sc-copper-hi: #E3B088;
+  --color-sc-copper-deep: #8E5F3C;
   --color-sc-ivory: #F8F5F0;
   --color-sc-stone: #8C857A;
   --color-sc-ink: #0E1116;
@@ -46,31 +46,31 @@
   --sc-text-muted:              var(--color-sc-stone);
   --sc-text-muted-strong:       color-mix(in oklab, var(--color-sc-stone) 85%, transparent);
   --sc-text-primary-on-light:   var(--color-sc-ink);
-  --sc-text-accent:             var(--color-sc-gold);
-  --sc-text-accent-hover:       var(--color-sc-gold-hi);
-  --sc-text-accent-subdued:     var(--color-sc-gold-deep);
+  --sc-text-accent:             var(--color-sc-copper);
+  --sc-text-accent-hover:       var(--color-sc-copper-hi);
+  --sc-text-accent-subdued:     var(--color-sc-copper-deep);
   --sc-text-placeholder:        color-mix(in oklab, var(--color-sc-stone) 50%, transparent);
 
   /* Border — dark surfaces */
-  --sc-border-chrome-dark:      color-mix(in oklab, var(--color-sc-gold-deep) 15%, transparent);
-  --sc-border-hairline-dark:    color-mix(in oklab, var(--color-sc-gold) 15%, transparent);
-  --sc-border-hairline-hi-dark: color-mix(in oklab, var(--color-sc-gold) 20%, transparent);
-  --sc-border-soft-dark:        color-mix(in oklab, var(--color-sc-gold-deep) 30%, transparent);
-  --sc-border-firm-dark:        color-mix(in oklab, var(--color-sc-gold-deep) 40%, transparent);
+  --sc-border-chrome-dark:      color-mix(in oklab, var(--color-sc-copper-deep) 15%, transparent);
+  --sc-border-hairline-dark:    color-mix(in oklab, var(--color-sc-copper) 15%, transparent);
+  --sc-border-hairline-hi-dark: color-mix(in oklab, var(--color-sc-copper) 20%, transparent);
+  --sc-border-soft-dark:        color-mix(in oklab, var(--color-sc-copper-deep) 30%, transparent);
+  --sc-border-firm-dark:        color-mix(in oklab, var(--color-sc-copper-deep) 40%, transparent);
 
   /* Border — light surfaces */
   --sc-border-hairline-light:   color-mix(in oklab, var(--color-sc-ink) 10%, transparent);
   --sc-border-firm-light:       color-mix(in oklab, var(--color-sc-ink) 20%, transparent);
 
   /* Border — accent */
-  --sc-border-accent:           var(--color-sc-gold);
-  --sc-border-accent-hi:        var(--color-sc-gold-hi);
-  --sc-border-accent-soft:      color-mix(in oklab, var(--color-sc-gold) 40%, transparent);
-  --sc-border-accent-firm:      color-mix(in oklab, var(--color-sc-gold) 60%, transparent);
+  --sc-border-accent:           var(--color-sc-copper);
+  --sc-border-accent-hi:        var(--color-sc-copper-hi);
+  --sc-border-accent-soft:      color-mix(in oklab, var(--color-sc-copper) 40%, transparent);
+  --sc-border-accent-firm:      color-mix(in oklab, var(--color-sc-copper) 60%, transparent);
 
   /* Accent scales */
-  --sc-accent-selection:        color-mix(in oklab, var(--color-sc-gold) 40%, transparent);
-  --sc-accent-divider:          color-mix(in oklab, var(--color-sc-gold-deep) 60%, transparent);
+  --sc-accent-selection:        color-mix(in oklab, var(--color-sc-copper) 40%, transparent);
+  --sc-accent-divider:          color-mix(in oklab, var(--color-sc-copper-deep) 60%, transparent);
 
   /* Overlays */
   --sc-overlay-image-bottom:    color-mix(in oklab, var(--color-sc-navy) 50%, transparent);
@@ -98,8 +98,8 @@
 
   /* Shadow — composed from the palette; no cliche 0/0/12/rgba(0,0,0,.1) */
   --sc-shadow-inset-hairline: inset 0 0 0 1px var(--sc-border-hairline-dark);
-  --sc-shadow-glow-gold-soft: 0 0 40px color-mix(in oklab, var(--color-sc-gold) 12%, transparent);
-  --sc-shadow-glow-gold:      0 0 80px color-mix(in oklab, var(--color-sc-gold) 18%, transparent);
+  --sc-shadow-glow-copper-soft: 0 0 40px color-mix(in oklab, var(--color-sc-copper) 12%, transparent);
+  --sc-shadow-glow-copper:      0 0 80px color-mix(in oklab, var(--color-sc-copper) 18%, transparent);
   --sc-shadow-lift-sm:        0 4px 24px color-mix(in oklab, var(--color-sc-navy) 60%, transparent);
   --sc-shadow-lift-md:        0 12px 48px color-mix(in oklab, var(--color-sc-navy) 70%, transparent);
 
@@ -480,8 +480,8 @@
 
   /* Wayfinding link — no arrow.
      Default: no underline.
-     Hover / focus: gold underline animates in (colour also lifts to accent-hover).
-     [aria-current="page"]: solid gold underline as the active-route marker. */
+     Hover / focus: copper underline animates in (colour also lifts to accent-hover).
+     [aria-current="page"]: solid copper underline as the active-route marker. */
   .sc-link {
     color: inherit;
     background-image: linear-gradient(var(--sc-text-accent), var(--sc-text-accent));
@@ -505,15 +505,15 @@
   }
 
   /* Gold expansion link — kept for legacy footer/inline links. */
-  .gold-underline {
+  .copper-underline {
     background-image: linear-gradient(to right, var(--sc-text-accent), var(--sc-text-accent));
     background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
     transition: background-size var(--sc-dur-mid) var(--sc-ease-out);
   }
-  .gold-underline:hover,
-  .gold-underline:focus-visible { background-size: 100% 1px; }
+  .copper-underline:hover,
+  .copper-underline:focus-visible { background-size: 100% 1px; }
 
   /* Chip — filter pill (portfolio) */
   .sc-chip-active {
@@ -522,7 +522,7 @@
     color: var(--sc-surface-canvas);
   }
   .sc-chip-inactive {
-    border: 1px solid color-mix(in oklab, var(--color-sc-gold) 30%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-sc-copper) 30%, transparent);
     color: var(--sc-text-primary-on-dark);
     transition: border-color var(--sc-dur-quick) var(--sc-ease-out),
                 color        var(--sc-dur-quick) var(--sc-ease-out);

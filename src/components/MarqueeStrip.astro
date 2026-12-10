@@ -5,7 +5,7 @@
  * ornament. Used as a brand-anthem punctuation between sections.
  *
  * Design brief: subtext-strip.png (lime/white on black) reworked in the
- * SCBL palette — gold ribbon over ivory ribbon on the navy canvas, with
+ * SCBL palette — copper ribbon over ivory ribbon on the navy canvas, with
  * the sc-navy / sc-ink text pairing for contrast.
  */
 interface Props {
@@ -32,7 +32,7 @@ const bottomItems = Array.from({ length: repeats });
   class="relative overflow-hidden sc-bg-canvas"
   aria-label="Signature Crest — built on trust, designed for legacy"
 >
-  <!-- top ribbon: gold, tilts down-to-right through an off-centre-left pivot -->
+  <!-- top ribbon: copper, tilts down-to-right through an off-centre-left pivot -->
   <div class="scbl-ribbon scbl-ribbon-top" aria-hidden="true">
     <div class="scbl-ribbon-track" style={`animation-duration:${duration}s;`}>
       {[...topItems, ...topItems].map(() => (
@@ -82,7 +82,7 @@ const bottomItems = Array.from({ length: repeats });
     transform-origin: 30% center;
   }
   .scbl-ribbon-top {
-    background: var(--color-sc-gold);
+    background: var(--color-sc-copper);
     color: var(--color-sc-navy);
     transform: translateY(-50%) rotate(-4deg);
     z-index: 2;
@@ -131,7 +131,7 @@ const bottomItems = Array.from({ length: repeats });
   }
 
   /* Mobile: the ±4° tilt barely separates the ribbons over a ~375px width,
-     so the ivory "legacy" ribbon ends up buried under the gold one. Steepen
+     so the ivory "legacy" ribbon ends up buried under the copper one. Steepen
      the X and give the stage more vertical room so both arms clear.
      Desktop (md+) is untouched. */
   @media (max-width: 767px) {
