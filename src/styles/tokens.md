@@ -1,4 +1,4 @@
-# SCBL Design System — Token Reference
+# KDL Design System — Token Reference
 
 Three layers. Every value resolves, transitively, to one of the seven brand primitives. **No new colors.**
 

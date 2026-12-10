@@ -3,18 +3,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroBlueprint from '../components/HeroBlueprint.astro';
 import ContactForm from '../components/ContactForm.astro';
 import MeshGlow from '../components/MeshGlow.astro';
+import { company } from '../lib/company.ts';
 ---
 <BaseLayout
-  title="Contact — Signature Crest Builders"
-  description="Begin a project with Signature Crest. Bespoke intake by pillar; replies within one business day. Apolonia, Greater Accra, Ghana — with clients in the UK, US, and Canada."
+  title="Contact — KHASEMEL Developers"
+  description="Begin a project with KHASEMEL. Bespoke intake by pillar; replies within one business day. Apolonia, Greater Accra, Ghana — with clients in the UK, US, and Canada."
 >
   <HeroBlueprint
     kind="site-plan"
-    runningHead={{ code: 'SCBL', section: 'Contact' }}
+    runningHead={{ code: 'KDL', section: 'Contact' }}
     title="Begin a conversation."
     lede="The form below adapts to the pillar you select. If you are directing a project from abroad, tell us — our process is designed for principals who cannot inspect in person."
     detailImage="/hero/contact.webp"
-    detailImageAlt="A working scene from the Signature Crest practice."
+    detailImageAlt="A working scene from the KHASEMEL practice."
     detailCaption="Handover · a completed engagement"
   />
 
@@ -44,13 +45,13 @@ import MeshGlow from '../components/MeshGlow.astro';
           <div class="grid grid-cols-3 gap-4 py-4 border-b sc-border-hairline">
             <dt class="sc-slug sc-text-accent-subdued col-span-1">Tel</dt>
             <dd class="sc-small sc-text-primary col-span-2">
-              <a href="tel:+233500903792" class="sc-link">+233 500 903 792</a>
+              <a href={`tel:${company.phone.e164}`} class="sc-link">{company.phone.display}</a>
             </dd>
           </div>
           <div class="grid grid-cols-3 gap-4 py-4 border-b sc-border-hairline">
             <dt class="sc-slug sc-text-accent-subdued col-span-1">Email</dt>
             <dd class="sc-small sc-text-primary col-span-2">
-              <a href="mailto:signaturecrestbuilderslimited@gmail.com" class="sc-link">signaturecrestbuilderslimited@gmail.com</a>
+              <a href={`mailto:${company.email}`} class="sc-link">{company.email}</a>
             </dd>
           </div>
           <div class="grid grid-cols-3 gap-4 py-4 border-b sc-border-hairline">

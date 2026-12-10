@@ -5,7 +5,7 @@
 
 ## Product Overview
 **One-liner:** A distinguished real-estate development, construction, and engineering practice — six pillars under one accountable roof, built for legacy.
-**What it does:** Signature Crest Builders Limited (SCBL) delivers end-to-end premium property development and construction in Ghana, combining architectural vision, engineering precision, and disciplined project management. From land acquisition and master planning through construction, engineering, real-estate advisory, and post-handover care, SCBL offers a single accountable partner across the full building lifecycle — for clients on the ground in Ghana and for Ghanaians and members of the wider diaspora building from abroad.
+**What it does:** KHASEMEL Developers Limited (KDL) delivers end-to-end premium property development and construction in Ghana, combining architectural vision, engineering precision, and disciplined project management. From land acquisition and master planning through construction, engineering, real-estate advisory, and post-handover care, KDL offers a single accountable partner across the full building lifecycle — for clients on the ground in Ghana and for Ghanaians and members of the wider diaspora building from abroad.
 **Product category:** Premium real-estate development & construction in Ghana — the integrated developer-builder-engineer-advisor, USD-priced, diaspora-ready.
 **Product type:** Professional services firm operating six pillars: (1) Property Development, (2) Construction Services, (3) Engineering Services, (4) Real Estate Services, (5) Project & Construction Management, (6) Specialist & Value-Added Services.
 **Business model:** Project-based engagement; typically fee-for-service, design-build, or development-management structures. Pricing tier aligns with prime Accra luxury benchmarks (~$450K – $1.2M+ per unit for finished residential in Airport Residential / Cantonments / East Legon / Roman Ridge / Labone / Trasacco Valley). Exact fee model and deal-size ranges per pillar TBD — user to confirm.
@@ -82,7 +82,7 @@
 
 **Indirect — informal / DIY delivery:** "a contractor my uncle/cousin/church-brother knows," or the buyer's own family managing the build. Falls short on land diligence, procurement, technical governance, documented progress, and any real recourse — and is the primary source of the abandoned-project and contractor-fraud stories that dominate the diaspora conversation.
 
-**Diaspora-oversight competitors (adjacent, sell trust not building):** Para GH (UK), Oyeadeɛ Hub, Credence Real Estate, GhanaBuildings. These are competitors *on the peace-of-mind narrative* — SCBL's answer is that we don't just oversee the build, we own it.
+**Diaspora-oversight competitors (adjacent, sell trust not building):** Para GH (UK), Oyeadeɛ Hub, Credence Real Estate, GhanaBuildings. These are competitors *on the peace-of-mind narrative* — KDL's answer is that we don't just oversee the build, we own it.
 
 ## Differentiation
 **Key differentiators:**
@@ -97,7 +97,7 @@
 
 **Why that's better:** Fewer interface failures, clearer accountability, better-informed decisions, an asset whose long-term value is protected by the same partner who built it, and — for the diaspora buyer — a legitimate way to build in Ghana without inheriting the coordination and fraud risks that have defined the market.
 
-**Why customers choose us:** They want a Signature Crest property — thoughtfully conceived, expertly executed, built to last — from a partner they can trust from London, Toronto, New York, or Accra alike.
+**Why customers choose us:** They want a KHASEMEL property — thoughtfully conceived, expertly executed, built to last — from a partner they can trust from London, Toronto, New York, or Accra alike.
 
 ## Objections
 
@@ -143,7 +143,7 @@
 **Glossary:**
 | Term | Meaning |
 |------|---------|
-| Signature Crest property | A completed asset delivered under SCBL's integrated model — thoughtfully conceived, expertly executed, built to last |
+| KHASEMEL property | A completed asset delivered under KDL's integrated model — thoughtfully conceived, expertly executed, built to last |
 | The six pillars | Property Development, Construction Services, Engineering Services, Real Estate Services, Project & Construction Management, Specialist & Value-Added Services |
 | End-to-end | Single-partner accountability from land diligence and master planning through construction, engineering, handover, and post-handover care |
 | Defensible title | Land title supported by a documented search, verified vendor identity, family / stool consent where applicable, and registered instruments — the kind of title that survives a court challenge |
@@ -159,7 +159,7 @@
 **Personality:** Distinguished, disciplined, principled, enduring, precise. (Also: quietly ambitious — we set benchmarks, we don't chase trends. And quietly Ghanaian — of the market, not imported into it.)
 
 ## Proof Points
-Real SCBL metrics, named clients, and testimonials — TBD, user to supply. The site currently uses placeholder projects (Obsidian Residences, Meridian Civic Quarter, Kessington Heritage) and picsum imagery. Real proof is the highest-leverage upgrade before launch.
+Real KDL metrics, named clients, and testimonials — TBD, user to supply. The site currently uses placeholder projects (Obsidian Residences, Meridian Civic Quarter, Kessington Heritage) and picsum imagery. Real proof is the highest-leverage upgrade before launch.
 
 **Metrics (framework — fill with actual numbers):**
 - Projects delivered (units, GFA, USD value)
@@ -185,7 +185,7 @@ Real SCBL metrics, named clients, and testimonials — TBD, user to supply. The 
 | Discipline and transparency | A programme / cost report artefact (redacted) showing the reporting rigour a client actually receives |
 
 ## Goals
-**Business goal:** Generate qualified pillar-specific inquiries from three primary segments: (1) diaspora principals (UK, US, Canada, Germany, and the wider African-American / Caribbean returning market), (2) local HNW principals and private developers in Accra and Kumasi, (3) family offices, funds, and institutional buyers considering a new project or advisory relationship. Position SCBL as the *default* answer to "how do I build in Ghana without getting taken."
+**Business goal:** Generate qualified pillar-specific inquiries from three primary segments: (1) diaspora principals (UK, US, Canada, Germany, and the wider African-American / Caribbean returning market), (2) local HNW principals and private developers in Accra and Kumasi, (3) family offices, funds, and institutional buyers considering a new project or advisory relationship. Position KDL as the *default* answer to "how do I build in Ghana without getting taken."
 
 **Primary conversion action:** Contact-form submission via `/contact`, using the pillar selector already built into the site to route the inquiry to the right team. Form should capture location (in-Ghana / diaspora + city) so lead routing can adapt tone and follow-up cadence.
 
@@ -198,5 +198,5 @@ Real SCBL metrics, named clients, and testimonials — TBD, user to supply. The 
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
-- v2 (2026-09-11) — Filled Target Audience, Personas (5 rows), Problems (land fraud + contractor fraud + coordination), Competitive Landscape (named Trasacco, Devtraco Plus, Regimanuel Gray, Clifton, Lakeside, Quao, Denya, Landmark, Vaal + diaspora-oversight adjacents), Objections (5 rows with responses), Anti-persona, Switching Dynamics, Customer Language (verbatim from live market sources), and Goals — grounded in Ghana-market and diaspora research (UK/US/Canada Ghanaian buyers, prime Accra $450K–$1.2M+ band, land fraud <15% recovery, six prime neighbourhoods). Proof Points reframed as a fillable framework pending real SCBL numbers and clients.
-- v1 (2026-09-11) — Initial context drafted from About SCBL.md, SUITE OF SERVICES - SCBL.md, and messy-prompt.md. Source-backed sections filled; audience, personas, competitors, objections, switching, verbatim language, and proof points left as TBD for user confirmation.
+- v2 (2026-09-11) — Filled Target Audience, Personas (5 rows), Problems (land fraud + contractor fraud + coordination), Competitive Landscape (named Trasacco, Devtraco Plus, Regimanuel Gray, Clifton, Lakeside, Quao, Denya, Landmark, Vaal + diaspora-oversight adjacents), Objections (5 rows with responses), Anti-persona, Switching Dynamics, Customer Language (verbatim from live market sources), and Goals — grounded in Ghana-market and diaspora research (UK/US/Canada Ghanaian buyers, prime Accra $450K–$1.2M+ band, land fraud <15% recovery, six prime neighbourhoods). Proof Points reframed as a fillable framework pending real KDL numbers and clients.
+- v1 (2026-09-11) — Initial context drafted from About KDL.md, SUITE OF SERVICES - KDL.md, and messy-prompt.md. Source-backed sections filled; audience, personas, competitors, objections, switching, verbatim language, and proof points left as TBD for user confirmation.

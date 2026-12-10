@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://signaturecrest.com',
+  site: 'https://khasemeldevelopers.com',
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [icon(), mdx(), sitemap()],

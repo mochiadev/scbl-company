@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { liveSocials } from '../lib/socials.ts';
+import { company } from '../lib/company.ts';
 
 const year = new Date().getFullYear();
 
@@ -40,7 +41,7 @@ const directory = [
     <!-- Colophon head -->
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
       <div>
-        <p class="sc-slug sc-text-accent-subdued mb-4">Signature Crest Builders Limited</p>
+        <p class="sc-slug sc-text-accent-subdued mb-4">KHASEMEL Developers Limited</p>
         <p class="sc-heading-lg max-w-md sc-text-primary">
           A single accountable practice. From feasibility through the fiftieth year of the asset.
         </p>
@@ -100,12 +101,12 @@ const directory = [
       </div>
       <div>
         <p class="sc-slug sc-text-accent-subdued mb-2">Correspondence</p>
-        <p><a href="tel:+233500903792" class="sc-link">+233 500 903 792</a></p>
-        <p><a href="mailto:signaturecrestbuilderslimited@gmail.com" class="sc-link">signaturecrestbuilderslimited@gmail.com</a></p>
+        <p><a href={`tel:${company.phone.e164}`} class="sc-link">{company.phone.display}</a></p>
+        <p><a href={`mailto:${company.email}`} class="sc-link">{company.email}</a></p>
       </div>
       <div class="md:text-right">
         <p class="sc-slug sc-text-accent-subdued mb-2">Imprint</p>
-        <p>© {year} Signature Crest Builders Limited.</p>
+        <p>© {year} KHASEMEL Developers Limited.</p>
         <p class="opacity-70">A Ghana-registered company.</p>
       </div>
     </div>

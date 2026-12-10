@@ -1,6 +1,6 @@
-# Signature Crest Builders — Website
+# KHASEMEL Developers — Website
 
-Premium marketing site for Signature Crest Builders Limited (SCBL). Built with Astro 7, Tailwind v4, and vanilla-JS islands. Zero React. Static output — host-agnostic (deploys unchanged to Cloudflare Pages, Vercel, Netlify, or any static CDN).
+Premium marketing site for KHASEMEL Developers Limited (KDL). Built with Astro 7, Tailwind v4, and vanilla-JS islands. Zero React. Static output — host-agnostic (deploys unchanged to Cloudflare Pages, Vercel, Netlify, or any static CDN).
 
 ## Development
 
@@ -40,13 +40,13 @@ src/
 Defined in `src/styles/global.css` under `@theme`:
 
 ```
---color-sc-navy      #050C16
---color-sc-gold      #CBA66C
---color-sc-gold-hi   #E6C882
---color-sc-gold-deep #A0783C
---color-sc-ivory     #F8F5F0
---color-sc-stone     #8C857A
---color-sc-ink       #0E1116
+--color-sc-navy        #050C16
+--color-sc-copper      #BD835D
+--color-sc-copper-hi   #E3B088
+--color-sc-copper-deep #8E5F3C
+--color-sc-ivory       #F8F5F0
+--color-sc-stone       #8C857A
+--color-sc-ink         #0E1116
 ```
 
-Use as Tailwind utilities: `bg-sc-navy`, `text-sc-gold`, etc.
+Use as Tailwind utilities: `bg-sc-navy`, `text-sc-copper`, etc.

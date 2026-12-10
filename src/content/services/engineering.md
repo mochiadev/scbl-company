@@ -15,6 +15,6 @@ tech_specs:
   - Finite Element Analysis
 ---
 
-Engineering is where Signature Crest earns its name. Our in-house structural, civil, MEP, and geotechnical teams design for performance across the whole life of the asset — durability, serviceability, energy efficiency, and buildability weighed in the same equation.
+Engineering is where KHASEMEL earns its name. Our in-house structural, civil, MEP, and geotechnical teams design for performance across the whole life of the asset — durability, serviceability, energy efficiency, and buildability weighed in the same equation.
 
 We do not treat engineering as a paper exercise handed to site. Our engineers walk every deck, sign every method statement, and stand behind every load path.

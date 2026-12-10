@@ -16,4 +16,4 @@ tech_specs:
 
 We originate and develop enduring assets — from single-plot luxury residences to master-planned mixed-use estates. Every scheme is shaped by rigorous feasibility, disciplined capital planning, and an unbroken thread from land acquisition through handover.
 
-Signature Crest developments are conceived to hold and grow in value: architecturally distinct, engineered for permanence, and positioned in locations where scarcity, planning permissions, and infrastructure converge.
+KHASEMEL developments are conceived to hold and grow in value: architecturally distinct, engineered for permanence, and positioned in locations where scarcity, planning permissions, and infrastructure converge.

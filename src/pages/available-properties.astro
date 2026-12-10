@@ -15,12 +15,12 @@ const properties = (await getCollection('properties')).sort((a, b) => a.data.ord
 const types = [...new Set(properties.map((p) => p.data.type))];
 ---
 <BaseLayout
-  title="Available Properties — Signature Crest Builders"
-  description="Land currently available through Signature Crest Builders across Greater Accra — Apolonia, Oyibi, Dawhenya, Kasoa, Prampram, and more. Enquire directly on any parcel."
+  title="Available Properties — KHASEMEL Developers"
+  description="Land currently available through KHASEMEL Developers across Greater Accra — Apolonia, Oyibi, Dawhenya, Kasoa, Prampram, and more. Enquire directly on any parcel."
 >
   <HeroBlueprint
     kind="site-plan"
-    runningHead={{ code: 'SCBL · P.00', section: 'Available Properties' }}
+    runningHead={{ code: 'KDL · P.00', section: 'Available Properties' }}
     title="Land for sale across Greater Accra, ready to build on."
     lede="Every parcel below is registered and litigation-free before it's listed here — the same five checks we publish for anyone buying land in Ghana, applied to our own inventory first."
   />
@@ -33,7 +33,7 @@ const types = [...new Set(properties.map((p) => p.data.type))];
           {isEmbed ? (
             <iframe
               src={videoUrl}
-              title="An overview of current Signature Crest land"
+              title="An overview of current KHASEMEL land"
               class="absolute inset-0 h-full w-full"
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -102,7 +102,7 @@ const types = [...new Set(properties.map((p) => p.data.type))];
 
   <section class="relative sc-section-tight border-t sc-border-soft">
     <div class="sc-container sc-gutter">
-      <RunningHead code="SCBL · P.00" rev="END" section="Continue" />
+      <RunningHead code="KDL · P.00" rev="END" section="Continue" />
       <div class="mt-14 grid grid-cols-12 gap-8">
         <div class="col-span-12 md:col-span-8">
           <h2 class="sc-display-lg sc-text-primary max-w-[24ch]">

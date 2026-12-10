@@ -14,13 +14,13 @@ interface Props {
 const { opacity = 0.10, class: className = '' } = Astro.props;
 ---
 <div
-  class:list={['scbl-blueprint-mark pointer-events-none absolute hidden md:block', className]}
+  class:list={['kdl-blueprint-mark pointer-events-none absolute hidden md:block', className]}
   style={`opacity:${opacity};`}
   aria-hidden="true"
 />
 
 <style>
-  .scbl-blueprint-mark {
+  .kdl-blueprint-mark {
     width: 364px;
     height: 345px;
     background-color: var(--color-sc-copper-deep);

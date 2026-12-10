@@ -18,7 +18,7 @@ export const pillars: PillarMeta[] = [
     icon: 'lucide:landmark',
     short: 'Feasibility, master-plan, and end-to-end delivery of luxury residential, commercial, and mixed-use assets.',
     ctaHeading: 'Begin a development with the practice.',
-    image: 'https://picsum.photos/seed/scbl-development/1600/1200',
+    image: 'https://picsum.photos/seed/kdl-development/1600/1200',
   },
   {
     slug: 'construction',
@@ -28,7 +28,7 @@ export const pillars: PillarMeta[] = [
     icon: 'ph:hard-hat-thin',
     short: 'Design-and-build, high-end residential, commercial, structural works, and luxury refurbishment.',
     ctaHeading: 'Begin a build with the practice.',
-    image: 'https://picsum.photos/seed/scbl-construction/1600/1200',
+    image: 'https://picsum.photos/seed/kdl-construction/1600/1200',
   },
   {
     slug: 'engineering',

@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { company } from '../lib/company.ts';
 
 const nav = [
   { label: 'Home',      href: '/' },
@@ -20,16 +21,35 @@ function isCurrent(href: string) {
   data-sc-header
 >
   <div class="sc-container sc-gutter flex items-center justify-between h-16 md:h-20">
-    <a href="/" class="group flex items-center" aria-label="Signature Crest Builders — home">
+    <!--
+      Lockup: monogram as an image, wordmark as live type.
+      The supplied logo is a 1:1 stacked lockup; dropped into a 64–80px header
+      bar its "DEVELOPERS LIMITED" line renders about 3px tall and is
+      unreadable. Setting the wordmark in the site's own faces instead keeps
+      it crisp at every size, recolours with the copper tokens, and stays
+      real selectable text for search engines and screen readers.
+    -->
+    <a href="/" class="group flex items-center gap-3 md:gap-3.5" aria-label={`${company.legalName} — home`}>
       <img
-        src="/logo.png"
-        alt="Signature Crest Builders Limited"
-        width="520"
-        height="130"
+        src="/brand/kd-monogram.png"
+        alt=""
+        width="287"
+        height="256"
         class="h-9 md:h-11 w-auto"
         loading="eager"
         decoding="async"
       />
+      <span class="flex flex-col justify-center leading-none">
+        <span
+          class="font-display sc-text-primary transition-colors group-hover:text-[color:var(--sc-text-accent-hover)]"
+          style="font-size: 1.125rem; letter-spacing: 0.02em; font-variation-settings: 'opsz' 24;"
+        >
+          {company.shortName}
+        </span>
+        <span class="sc-slug sc-text-accent mt-1" style="letter-spacing: 0.22em; font-size: 0.5rem;">
+          {company.descriptor}
+        </span>
+      </span>
     </a>
 
     <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
@@ -67,7 +87,7 @@ function isCurrent(href: string) {
     id="sc-mobile-menu"
   >
     <nav class="sc-container sc-gutter py-6" aria-label="Mobile primary">
-      <p class="sc-slug sc-text-accent-subdued mb-6">SCBL · Directory</p>
+      <p class="sc-slug sc-text-accent-subdued mb-6">KDL · Directory</p>
       <ul class="flex flex-col divide-y divide-[color:var(--sc-border-chrome-dark)]">
         {nav.map((item, i) => (
           <li>

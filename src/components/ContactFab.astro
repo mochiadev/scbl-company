@@ -12,11 +12,12 @@
  * footer's own content on long pages.
  */
 import { Icon } from 'astro-icon/components';
+import { company } from '../lib/company.ts';
 
-const telHref = 'tel:+233500903792';
-const phoneDisplay = '+233 500 903 792';
-const waMessage = "Hi, I'd like to speak with Signature Crest Builders about a project.";
-const waHref = `https://wa.me/233500903792?text=${encodeURIComponent(waMessage)}`;
+const telHref = `tel:${company.phone.e164}`;
+const phoneDisplay = company.phone.display;
+const waMessage = "Hi, I'd like to speak with KHASEMEL Developers about a project.";
+const waHref = `https://wa.me/${company.phone.whatsapp}?text=${encodeURIComponent(waMessage)}`;
 ---
 <div class="sc-fab" data-sc-fab data-fab-mode="contact">
   <div class="sc-fab-options" data-sc-fab-options>

@@ -1,4 +1,6 @@
 ---
+import { company } from '../lib/company.ts';
+
 interface Props {
   tone?: 'dark' | 'light';
 }
@@ -46,6 +48,7 @@ const instructionLabelMap: Record<string, string> = {
   data-emailjs-service={emailjsServiceId}
   data-emailjs-template={emailjsTemplateId}
   data-emailjs-key={emailjsPublicKey}
+  data-contact-email={company.email}
   data-labels={JSON.stringify({ pillar: pillarLabelMap, location: locationLabelMap, instruction: instructionLabelMap })}
   class="grid gap-7"
   novalidate
@@ -219,13 +222,13 @@ const instructionLabelMap: Record<string, string> = {
           { publicKey: emailjsKey },
         );
       } else {
-        console.log('[Signature Crest] Contact submission (EmailJS not configured):', data);
+        console.log('[KHASEMEL] Contact submission (EmailJS not configured):', data);
       }
       if (status) status.textContent = 'Enquiry received. We will be in touch within one business day.';
       form.reset();
       syncConditional();
     } catch (err) {
-      if (status) status.textContent = 'Something went wrong. Please email signaturecrestbuilderslimited@gmail.com.';
+      if (status) status.textContent = `Something went wrong. Please email ${form.dataset.contactEmail}.`;
       console.error(err);
     } finally {
       button?.removeAttribute('disabled');

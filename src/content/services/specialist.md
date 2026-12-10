@@ -15,6 +15,6 @@ tech_specs:
   - CARE Framework
 ---
 
-Beyond development, construction, and engineering, we offer a set of specialist practices that quietly define what a Signature Crest asset feels like a decade after handover — sustainability, bespoke craftsmanship, heritage restoration, and lifetime facilities care.
+Beyond development, construction, and engineering, we offer a set of specialist practices that quietly define what a KHASEMEL asset feels like a decade after handover — sustainability, bespoke craftsmanship, heritage restoration, and lifetime facilities care.
 
 These are the services clients discover on the second and third project. They are why they come back.

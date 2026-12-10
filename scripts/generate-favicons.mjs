@@ -1,12 +1,12 @@
 /**
- * Generates the site favicon set from the business crest in public/logo.png.
+ * Generates the site favicon set from the KD monogram in public/brand/.
  *
- * The crest (crown + shield + "SC" monogram + skyline) occupies a clean
- * 221x221 square at (59,5) of the 1064x234 wordmark. We lift it onto a navy
- * rounded tile and emit:
+ * The monogram is already cropped and background-free, so unlike the old
+ * wordmark there is no extraction step. We lift it onto an IVORY rounded
+ * tile and emit:
  *
  *   public/favicon.ico   16/32/48 PNG-in-ICO (legacy + bookmarks)
- *   public/favicon.svg   64x64 navy tile + base64 crest (modern browsers)
+ *   public/favicon.svg   64x64 ivory tile + base64 monogram (modern browsers)
  *
  * Run with: pnpm favicons
  */
@@ -16,51 +16,66 @@ import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const logoSrc = join(root, 'public', 'logo.png');
+const logoSrc = join(root, 'public', 'brand', 'kd-monogram.png');
 const outSvg = join(root, 'public', 'favicon.svg');
 const outIco = join(root, 'public', 'favicon.ico');
 
-// Crest bounding box inside logo.png (see module doc).
-const CREST = { left: 59, top: 5, width: 221, height: 221 };
-
-const NAVY = '#050C16';
-// Crest occupies ~78% of the tile (11% margin on each side).
+/**
+ * Ivory, not navy. The monogram's K is navy and its D is copper, so a navy
+ * tile swallows half the mark: at 16px the K disappears into the background
+ * entirely. Rendering all three sizes on both tiles made this unambiguous —
+ * ivory is the only ground where both letters survive the downscale.
+ */
+const TILE = '#F8F5F0';
+// Monogram occupies ~78% of the tile (11% margin on each side).
 const CREST_FRACTION = 0.78;
 // Rounded-tile corner radius as a fraction of the tile edge.
 const RADIUS_FRACTION = 0.2;
 // ICO sizes (rows/cols encoded as bytes; PNG payloads are Vista+ safe).
 const ICO_SIZES = [16, 32, 48];
-// Embedded raster inside the SVG — 221px source drawn into a 64 viewBox,
-// downscaled at display time, so it stays crisp in the tab strip.
 const SVG_BOX = 64;
+/**
+ * Width of the raster embedded in the SVG. The monogram's native 287px
+ * baked straight in produced a 147KB favicon — a raster in SVG clothing,
+ * and heavier than the thing it replaced. 128px is 2x the 64 viewBox,
+ * which is all any display can resolve, and costs roughly a tenth of that.
+ */
+const SVG_EMBED_WIDTH = 128;
 
-/** Extract the crest as a transparent-background PNG buffer. */
+/** The monogram is already a transparent-background PNG; just load it. */
 async function crestPng() {
-  return sharp(logoSrc)
-    .extract(CREST)
-    .png()
-    .toBuffer();
+  return sharp(logoSrc).png().toBuffer();
 }
 
-/** Navy rounded-rect tile with the crest centered, as a PNG buffer. */
+/** Ivory rounded-rect tile with the monogram centred, as a PNG buffer. */
 async function tilePng(size, crest) {
   const radius = Math.round(size * RADIUS_FRACTION);
   const crestSize = Math.round(size * CREST_FRACTION);
-  const crestInset = Math.round((size - crestSize) / 2);
 
   const backdrop = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">` +
-      `<rect width="${size}" height="${size}" rx="${radius}" ry="${radius}" fill="${NAVY}"/>` +
+      `<rect width="${size}" height="${size}" rx="${radius}" ry="${radius}" fill="${TILE}"/>` +
       `</svg>`,
   );
 
   const crestResized = await sharp(crest)
-    .resize(crestSize, crestSize, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .resize(crestSize, crestSize, { fit: 'inside', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png()
     .toBuffer();
 
+  // The monogram is wider than it is tall, so `fit: inside` returns a
+  // non-square buffer. Centre on each axis from its actual dimensions
+  // rather than assuming a square inset.
+  const { width, height } = await sharp(crestResized).metadata();
+
   return sharp(backdrop)
-    .composite([{ input: crestResized, top: crestInset, left: crestInset }])
+    .composite([
+      {
+        input: crestResized,
+        top: Math.round((size - height) / 2),
+        left: Math.round((size - width) / 2),
+      },
+    ])
     .png()
     .toBuffer();
 }
@@ -101,7 +116,7 @@ function buildSvg(crestBase64) {
   const inset = ((SVG_BOX - SVG_BOX * CREST_FRACTION) / 2).toFixed(2);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SVG_BOX} ${SVG_BOX}" width="${SVG_BOX}" height="${SVG_BOX}">\n` +
-    `<rect width="${SVG_BOX}" height="${SVG_BOX}" rx="${radius}" ry="${radius}" fill="${NAVY}"/>\n` +
+    `<rect width="${SVG_BOX}" height="${SVG_BOX}" rx="${radius}" ry="${radius}" fill="${TILE}"/>\n` +
     `<image x="${inset}" y="${inset}" width="${crestSize}" height="${crestSize}" ` +
     `href="data:image/png;base64,${crestBase64}"/>\n` +
     `</svg>\n`
@@ -118,7 +133,11 @@ async function main() {
   const ico = buildIco(entries);
   await writeFile(outIco, ico);
 
-  const svg = buildSvg(crest.toString('base64'));
+  const svgCrest = await sharp(crest)
+    .resize(SVG_EMBED_WIDTH, null, { fit: 'inside' })
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+  const svg = buildSvg(svgCrest.toString('base64'));
   await writeFile(outSvg, svg, 'utf8');
 
   console.log(`Wrote ${outIco} (${ICO_SIZES.join(', ')}px, ${ico.length} bytes)`);
