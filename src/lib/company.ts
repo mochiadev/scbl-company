@@ -29,7 +29,7 @@ export const company = {
    */
   code: 'KDL',
 
-  email: 'enquiries@khasemeldevelopers.com',
+  email: 'info@khasemeldevelopers.com',
 
   phone: {
     /** E.164, for tel: and wa.me links. No spaces or punctuation. */

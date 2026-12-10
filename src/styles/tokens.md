@@ -9,7 +9,7 @@ Three layers. Every value resolves, transitively, to one of the seven brand prim
 
 Documented exceptions to the palette rule:
 - `GridlineFrame.astro` uses `border-neutral-800/10` and `border-neutral-200/50` — the one structural break, kept as-is.
-- `MeshGlow.astro` reads `--color-sc-gold` directly with a `intensity` prop — a deliberate primitive-level effect.
+- `MeshGlow.astro` reads `--color-sc-copper` directly with a `intensity` prop — a deliberate primitive-level effect.
 
 ---
 
@@ -18,13 +18,13 @@ Documented exceptions to the palette rule:
 | Token | Value | Role |
 |---|---|---|
 | `--color-sc-navy` | `#050C16` | Canvas surface, deep ground |
-| `--color-sc-gold` | `#CBA66C` | Primary accent |
-| `--color-sc-gold-hi` | `#E6C882` | Accent hover / highlight |
-| `--color-sc-gold-deep` | `#A0783C` | Subdued accent, chrome |
+| `--color-sc-copper` | `#BD835D` | Primary accent |
+| `--color-sc-copper-hi` | `#E3B088` | Accent hover / highlight |
+| `--color-sc-copper-deep` | `#8E5F3C` | Subdued accent, chrome |
 | `--color-sc-ivory` | `#F8F5F0` | Primary text on dark, ivory surface |
 | `--color-sc-stone` | `#8C857A` | Muted text |
 | `--color-sc-ink` | `#0E1116` | Primary text on light |
-| `--font-display` | Playfair Display | Serif headings, editorial |
+| `--font-display` | Fraunces Variable | Serif headings, editorial |
 | `--font-body` | Inter Variable | Body, UI, tabular data |
 
 ---
@@ -53,20 +53,20 @@ Documented exceptions to the palette rule:
 | `--sc-text-muted` | `sc-stone` | Muted metadata, lede, body-secondary |
 | `--sc-text-muted-strong` | `sc-stone` @ 85% | Footer body text |
 | `--sc-text-primary-on-light` | `sc-ink` | Primary text on ivory |
-| `--sc-text-accent` | `sc-gold` | Primary accent color |
-| `--sc-text-accent-hover` | `sc-gold-hi` | Accent hover state |
-| `--sc-text-accent-subdued` | `sc-gold-deep` | Tabular labels, dates, eyebrow on ivory |
+| `--sc-text-accent` | `sc-copper` | Primary accent color |
+| `--sc-text-accent-hover` | `sc-copper-hi` | Accent hover state |
+| `--sc-text-accent-subdued` | `sc-copper-deep` | Tabular labels, dates, eyebrow on ivory |
 | `--sc-text-placeholder` | `sc-stone` @ 50% | Input placeholders |
 
 ### Border — dark surfaces
 
 | Token | Resolves to | Used by |
 |---|---|---|
-| `--sc-border-chrome-dark` | `sc-gold-deep` @ 15% | Header top / mobile-menu dividers |
-| `--sc-border-hairline-dark` | `sc-gold` @ 15% | PillarCard dark |
-| `--sc-border-hairline-hi-dark` | `sc-gold` @ 20% | Mega-menu wrapper |
-| `--sc-border-soft-dark` | `sc-gold-deep` @ 30% | InsightCard, ContactForm footer, SpecBlock divider |
-| `--sc-border-firm-dark` | `sc-gold-deep` @ 40% | SpecBlock, ContactForm inputs, Footer top |
+| `--sc-border-chrome-dark` | `sc-copper-deep` @ 15% | Header top / mobile-menu dividers |
+| `--sc-border-hairline-dark` | `sc-copper` @ 15% | PillarCard dark |
+| `--sc-border-hairline-hi-dark` | `sc-copper` @ 20% | Mega-menu wrapper |
+| `--sc-border-soft-dark` | `sc-copper-deep` @ 30% | InsightCard, ContactForm footer, SpecBlock divider |
+| `--sc-border-firm-dark` | `sc-copper-deep` @ 40% | SpecBlock, ContactForm inputs, Footer top |
 
 ### Border — light surfaces
 
@@ -78,17 +78,17 @@ Documented exceptions to the palette rule:
 
 | Token | Resolves to | Used by |
 |---|---|---|
-| `--sc-border-accent` | `sc-gold` | CTA outline, hover / focus state |
-| `--sc-border-accent-hi` | `sc-gold-hi` | CTA hover outline |
-| `--sc-border-accent-soft` | `sc-gold` @ 40% | Hero secondary CTA |
-| `--sc-border-accent-firm` | `sc-gold` @ 60% | SC monogram box |
+| `--sc-border-accent` | `sc-copper` | CTA outline, hover / focus state |
+| `--sc-border-accent-hi` | `sc-copper-hi` | CTA hover outline |
+| `--sc-border-accent-soft` | `sc-copper` @ 40% | Hero secondary CTA |
+| `--sc-border-accent-firm` | `sc-copper` @ 60% | SC monogram box |
 
 ### Accent scales
 
 | Token | Resolves to | Used by |
 |---|---|---|
-| `--sc-accent-selection` | `sc-gold` @ 40% | `::selection` |
-| `--sc-accent-divider` | `sc-gold-deep` @ 60% | `.hairline` utility |
+| `--sc-accent-selection` | `sc-copper` @ 40% | `::selection` |
+| `--sc-accent-divider` | `sc-copper-deep` @ 60% | `.hairline` utility |
 
 ### Overlays
 
@@ -100,7 +100,7 @@ Documented exceptions to the palette rule:
 
 ## L3 — Component tokens
 
-### Button — primary (filled gold)
+### Button — primary (filled copper)
 
 | Token | → | Semantic |
 |---|---|---|
@@ -160,16 +160,16 @@ Documented exceptions to the palette rule:
 `sc-btn-primary` · `sc-btn-secondary` · `sc-input` · `sc-textarea` · `sc-card-dark` · `sc-card-ivory` · `sc-overlay-hero` · `sc-overlay-scrim` · `sc-overlay-image-bottom-to-top` · `sc-link-accent` · `sc-chip-active` · `sc-chip-inactive` · `sc-bg-line` · `sc-bg-line-light`
 
 - `sc-overlay-scrim` — heavier gradient variant (`veil-60 → elevated → canvas`), used behind pillar heroes where hero image contrast needs more suppression than the standard `sc-overlay-hero`.
-- `sc-link-accent` — gold link with hover to gold-hi; use on wayfinding links (next-pillar / next-project / next-essay).
+- `sc-link-accent` — copper link with hover to copper-hi; use on wayfinding links (next-pillar / next-project / next-essay).
 - `sc-chip-active` / `sc-chip-inactive` — the two states of a filter pill (portfolio filter). JS toggles between the two class names.
 - `sc-bg-line` / `sc-bg-line-light` — the "gap-px grid" divider trick: sets the container background to a divider color so the `gap-px` between cells reads as thin hairlines. Dark variant uses `--sc-border-soft-dark`; light variant uses `--sc-border-hairline-light`.
 
 ### Typographic recipes (existing)
 
-`eyebrow` — uppercase, 0.18em tracking, gold, 0.72rem
+`eyebrow` — uppercase, 0.18em tracking, copper, 0.72rem
 `tabular` — tabular-nums, uppercase, 0.08em tracking
-`hairline` — 1px full-width gold-deep divider
-`gold-underline` — animated underline that expands on hover
+`hairline` — 1px full-width copper-deep divider
+`copper-underline` — animated underline that expands on hover
 `font-display`, `font-body`
 
 ### Motion
@@ -195,8 +195,8 @@ Utility classes cover default states. For hover/focus, use Tailwind's arbitrary-
 <div class="sc-border-soft hover:border-[color:var(--sc-border-accent)]">…</div>
 ```
 
-Do not write `hover:text-sc-gold-hi` in component markup — that reintroduces a raw-primitive dependency.
+Do not write `hover:text-sc-copper-hi` in component markup — that reintroduces a raw-primitive dependency.
 
 ## Palette-audit rule
 
-Grep for `sc-navy`, `sc-gold`, `sc-ivory`, `sc-ink`, `sc-stone`, `sc-gold-hi`, `sc-gold-deep` across `src/components/`. Expected hits: `GridlineFrame.astro` (documented exception) and `MeshGlow.astro` (parameterised primitive). Anything else is a token miss — replace with a semantic token or utility alias.
+Grep for `sc-navy`, `sc-copper`, `sc-ivory`, `sc-ink`, `sc-stone`, `sc-copper-hi`, `sc-copper-deep` across `src/components/`. Expected hits: `GridlineFrame.astro` (documented exception) and `MeshGlow.astro` (parameterised primitive). Anything else is a token miss — replace with a semantic token or utility alias.
