@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "favicons": "node scripts/generate-favicons.mjs",
+    "brand": "node scripts/generate-brand-assets.mjs",
     "astro": "astro"
   },
   "dependencies": {

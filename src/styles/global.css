@@ -294,6 +294,24 @@
     background: var(--sc-accent-divider);
   }
 
+  /*
+   * Header brand mark. The SVG is inlined so it inherits `color` — set the
+   * height here and let the mark's own 0.948 aspect pick the width, rather
+   * than hardcoding dimensions that would go stale if the master is redrawn.
+   */
+  .sc-logo-mark {
+    display: block;
+    height: 2.25rem;
+  }
+  .sc-logo-mark > svg {
+    display: block;
+    height: 100%;
+    width: auto;
+  }
+  @media (min-width: 768px) {
+    .sc-logo-mark { height: 2.75rem; }
+  }
+
   /* Surface aliases */
   .sc-bg-canvas           { background-color: var(--sc-surface-canvas); }
   .sc-bg-veil-50          { background-color: var(--sc-surface-veil-50); }

@@ -1,6 +1,10 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { company } from '../lib/company.ts';
+// Inlined rather than <img src>: the mark's geometry carries fill="currentColor",
+// which only resolves when the SVG is part of the document. As an <img> it would
+// render black and could not follow the copper tokens or the hover state.
+import markSvg from '../../public/brand/khasemel-mark.svg?raw';
 
 const nav = [
   { label: 'Home',      href: '/' },
@@ -22,22 +26,19 @@ function isCurrent(href: string) {
 >
   <div class="sc-container sc-gutter flex items-center justify-between h-16 md:h-20">
     <!--
-      Lockup: monogram as an image, wordmark as live type.
-      The supplied logo is a 1:1 stacked lockup; dropped into a 64–80px header
-      bar its "DEVELOPERS LIMITED" line renders about 3px tall and is
-      unreadable. Setting the wordmark in the site's own faces instead keeps
-      it crisp at every size, recolours with the copper tokens, and stays
-      real selectable text for search engines and screen readers.
+      Lockup: mark as inline SVG, wordmark as live type.
+      The designer's lockups both set "Developers Limited" beneath KHASEMEL;
+      dropped whole into a 64–80px header bar that line renders about 3px tall
+      and is unreadable. Setting the wordmark in the site's own faces instead
+      keeps it crisp at every size, recolours with the copper tokens, and stays
+      real selectable text for search engines and screen readers — so only the
+      K-house mark comes from the brand file.
     -->
     <a href="/" class="group flex items-center gap-3 md:gap-3.5" aria-label={`${company.legalName} — home`}>
-      <img
-        src="/brand/kd-monogram.png"
-        alt=""
-        width="287"
-        height="256"
-        class="h-9 md:h-11 w-auto"
-        loading="eager"
-        decoding="async"
+      <span
+        class="sc-logo-mark sc-text-accent transition-colors group-hover:text-[color:var(--sc-text-accent-hover)]"
+        aria-hidden="true"
+        set:html={markSvg}
       />
       <span class="flex flex-col justify-center leading-none">
         <span
