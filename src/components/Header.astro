@@ -32,7 +32,9 @@ function isCurrent(href: string) {
       and is unreadable. Setting the wordmark in the site's own faces instead
       keeps it crisp at every size, recolours with the copper tokens, and stays
       real selectable text for search engines and screen readers — so only the
-      K-house mark comes from the brand file.
+      K-house mark comes from the brand file. The faces are the brand's own,
+      self-hosted from /fonts: Cinzel Bold for KHASEMEL, Poppins Regular for
+      the descriptor (see .sc-logo-wordmark / .sc-logo-descriptor).
     -->
     <a href="/" class="group flex items-center gap-3 md:gap-3.5" aria-label={`${company.legalName} — home`}>
       <span
@@ -41,13 +43,10 @@ function isCurrent(href: string) {
         set:html={markSvg}
       />
       <span class="flex flex-col justify-center leading-none">
-        <span
-          class="font-display sc-text-primary transition-colors group-hover:text-[color:var(--sc-text-accent-hover)]"
-          style="font-size: 1.125rem; letter-spacing: 0.02em; font-variation-settings: 'opsz' 24;"
-        >
+        <span class="sc-logo-wordmark sc-text-primary transition-colors group-hover:text-[color:var(--sc-text-accent-hover)]">
           {company.shortName}
         </span>
-        <span class="sc-slug sc-text-accent mt-1" style="letter-spacing: 0.22em; font-size: 0.5rem;">
+        <span class="sc-logo-descriptor sc-text-accent mt-1.5">
           {company.descriptor}
         </span>
       </span>

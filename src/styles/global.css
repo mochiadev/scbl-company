@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+/* ----------------------------------------------------------------------------
+ * Logo faces — self-hosted, local only.
+ *
+ * The lockup is the one place on the site that does not use Fraunces/Inter:
+ * the brand is drawn in Cinzel Bold over Poppins Regular. Both are served from
+ * /fonts as Latin-subset woff2 (~15KB combined) rather than from a CDN, so the
+ * wordmark never depends on a third party and never flashes a fallback face.
+ * swap is deliberate: the mark carries the brand while these load.
+ * -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Cinzel";
+  src: url("/fonts/cinzel-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/poppins-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ============================================================================
  * KDL Design System — The Practice Ledger
  *
@@ -26,6 +50,10 @@
 
   --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
   --font-body:    "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Logo only — never body copy. See the lockup recipes below. */
+  --font-logo:            "Cinzel", ui-serif, Georgia, serif;
+  --font-logo-descriptor: "Poppins", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* L2 — Semantic tokens */
@@ -310,6 +338,41 @@
   }
   @media (min-width: 768px) {
     .sc-logo-mark { height: 2.75rem; }
+  }
+
+  /*
+   * Lockup type. Cinzel is an inscriptional capital face — it needs more
+   * tracking than Fraunces to stop the letters crowding, and it sets optically
+   * large for its point size, so the wordmark runs a shade smaller than the
+   * 1.125rem it replaced to keep the same cap height beside the mark.
+   * Poppins carries the descriptor: a geometric sans reads cleanly at the 8px
+   * the header bar allows, where a text face would smear.
+   */
+  .sc-logo-wordmark {
+    font-family: var(--font-logo);
+    font-weight: 700;
+    font-size: 1.0625rem;       /* 17px */
+    letter-spacing: 0.07em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  /*
+   * Title case, not uppercase — the descriptor is set the way the brand
+   * writes it ("Developers Limited"). Losing the all-caps costs it some
+   * width against the wordmark, so it runs a touch larger and tracks
+   * tighter than a caps line of the same size would want.
+   */
+  .sc-logo-descriptor {
+    font-family: var(--font-logo-descriptor);
+    font-weight: 400;
+    font-size: 0.5625rem;       /* 9px */
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: none;
+  }
+  @media (min-width: 768px) {
+    .sc-logo-wordmark  { font-size: 1.1875rem; }
+    .sc-logo-descriptor { font-size: 0.625rem; }
   }
 
   /* Surface aliases */
